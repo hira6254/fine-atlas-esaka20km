@@ -152,23 +152,20 @@
 
   // Primary Workspace Mode Activation
   function activateMode(mode) {
-    state.mode = mode === "procurement" ? "procurement" : "sales";
-    const salesBtn = document.getElementById("mode-sales");
-    const procBtn = document.getElementById("mode-procurement");
-    const salesWs = document.getElementById("workspace-sales");
-    const procWs = document.getElementById("workspace-procurement");
-
-    const isSales = state.mode === "sales";
-    if (salesBtn) {
-      salesBtn.classList.toggle("is-active", isSales);
-      salesBtn.setAttribute("aria-selected", isSales ? "true" : "false");
-    }
-    if (procBtn) {
-      procBtn.classList.toggle("is-active", !isSales);
-      procBtn.setAttribute("aria-selected", !isSales ? "true" : "false");
-    }
-    if (salesWs) salesWs.hidden = !isSales;
-    if (procWs) procWs.hidden = isSales;
+    state.mode = (mode === "procurement" || mode === "visits") ? mode : "sales";
+    const pairs = [
+      { key: "sales", btn: document.getElementById("mode-sales"), ws: document.getElementById("workspace-sales") },
+      { key: "procurement", btn: document.getElementById("mode-procurement"), ws: document.getElementById("workspace-procurement") },
+      { key: "visits", btn: document.getElementById("mode-visits"), ws: document.getElementById("workspace-visits") }
+    ];
+    pairs.forEach((p) => {
+      const active = state.mode === p.key;
+      if (p.btn) {
+        p.btn.classList.toggle("is-active", active);
+        p.btn.setAttribute("aria-selected", active ? "true" : "false");
+      }
+      if (p.ws) p.ws.hidden = !active;
+    });
   }
 
   // Update Top Summary KPIs & Clock
@@ -1321,8 +1318,10 @@
   function bindEvents() {
     const modeSalesBtn = document.getElementById("mode-sales");
     const modeProcBtn = document.getElementById("mode-procurement");
+    const modeVisitsBtn = document.getElementById("mode-visits");
     if (modeSalesBtn) modeSalesBtn.addEventListener("click", () => activateMode("sales"));
     if (modeProcBtn) modeProcBtn.addEventListener("click", () => activateMode("procurement"));
+    if (modeVisitsBtn) modeVisitsBtn.addEventListener("click", () => activateMode("visits"));
 
     ["tab-stores", "tab-strategy", "tab-playbook"].forEach((id) => {
       const btn = document.getElementById(id);

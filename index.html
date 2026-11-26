@@ -62,6 +62,10 @@
           <span class="mode-switch-title">📊 全国冷凍魚 仕入AI調査 ＆ 江坂配送モデル試算</span>
           <span class="mode-switch-sub">社長・尾崎さん向け｜10品目卸相場・FL原価・配送3案損益シミュレーター</span>
         </button>
+        <button id="mode-visits" type="button" role="tab" aria-selected="false" aria-controls="workspace-visits" class="mode-switch-btn" style="border:2px solid #38bdf8;">
+          <span class="mode-switch-title">👑 訪問商談・結果管理（社長ボード）</span>
+          <span class="mode-switch-sub">サイボウズ日報（戸井・有福・富田ほか）訪問報告の自動回収＆原文そのまま転記</span>
+        </button>
       </div>
 
       <div class="live-tide-status">
@@ -476,11 +480,20 @@
         </div>
       </div>
     </section>
+
+    <!-- =====================================================================
+         WORKSPACE C: 👑 訪問商談・結果管理（社長ボード・サイボウズ日報自動転記）
+         ===================================================================== -->
+    <section id="workspace-visits" role="tabpanel" aria-labelledby="mode-visits" hidden>
+      <div class="js-fine-visit-board-container"></div>
+    </section>
   </main>
 
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="visit_reports_data.js"></script>
+  <script src="visit_reports_widget.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
