@@ -9,6 +9,39 @@
   const STORAGE_KEY = "fine_atlas_esaka20km_crm_v1";
   const THEME_KEY = "fine_atlas_esaka20km_theme";
 
+  const MIDOSUJI_NAVI_BASE_URL = "https://hira6254.github.io/fine-atlas-midosuji-navi/";
+  // Exact 10 W-verified overlap stores shared between esaka20km (60 stores) and midosuji-navi TOP20 Closing Engine
+  const MIDOSUJI_W_TOP20_MAP = {
+    "穴子印 江坂海鮮天ぷら おーうえすと": 3,
+    "Esaka's Italian OKAMU": 6,
+    "和趣 橘": 37,
+    "割烹 八彩 新大阪店": 49,
+    "寿司割烹 ふじい": 65,
+    "食堂 燈": 133,
+    "天麩羅とお蕎麦 三輪": 137,
+    "鮨 巌本": 139,
+    "天ぷら 割烹 昌": 144,
+    "鮨 林田": 146
+  };
+
+  function normalizeStoreName(name) {
+    return String(name || "")
+      .replace(/[（(][^）)]*[）)]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getMidosujiProposalId(store) {
+    if (!store || !store.name) return null;
+    if (Object.prototype.hasOwnProperty.call(MIDOSUJI_W_TOP20_MAP, store.name)) {
+      return MIDOSUJI_W_TOP20_MAP[store.name];
+    }
+    const normalized = normalizeStoreName(store.name);
+    return Object.prototype.hasOwnProperty.call(MIDOSUJI_W_TOP20_MAP, normalized)
+      ? MIDOSUJI_W_TOP20_MAP[normalized]
+      : null;
+  }
+
   const STORES = window.FINE_ATLAS_STORES || [];
   const FISH_CATALOG = window.FINE_ATLAS_FISH_CATALOG || [];
   const PLAYBOOK = window.FINE_ATLAS_PLAYBOOK || [];
@@ -269,6 +302,9 @@
       if (state.area !== "ALL" && s.areaGroup !== state.area) {
         return false;
       }
+      if (state.activeTags.has("MIDOSUJI_W") && getMidosujiProposalId(s) === null) {
+        return false;
+      }
       if (state.activeTags.has("ワンオペ・少人数") && !(s.painTags || []).includes("ワンオペ・少人数")) {
         return false;
       }
@@ -298,7 +334,8 @@
           s.pitchSample,
           s.pitchSub10k,
           (s.fishTags || []).join(" "),
-          (s.painTags || []).join(" ")
+          (s.painTags || []).join(" "),
+          getMidosujiProposalId(s) !== null ? "御堂筋TOP20共通 W厳選" : ""
         ].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -349,8 +386,9 @@
     }
 
     list.forEach((store) => {
+      const midosujiId = getMidosujiProposalId(store);
       const card = document.createElement("article");
-      card.className = "store-card";
+      card.className = "store-card" + (midosujiId !== null ? " is-midosuji-w" : "");
       card.id = "store-card-" + store.id;
 
       // 1. Header
@@ -367,6 +405,13 @@
       rankBadge.className = "rank-badge rank-" + store.rank;
       rankBadge.textContent = store.rank + "ランク";
       badges.appendChild(rankBadge);
+
+      if (midosujiId !== null) {
+        const wBadge = document.createElement("span");
+        wBadge.className = "midosuji-w-badge";
+        wBadge.textContent = "🏆 御堂筋TOP20共通（W厳選）";
+        badges.appendChild(wBadge);
+      }
 
       const distChip = document.createElement("span");
       distChip.className = "distance-chip";
@@ -541,6 +586,16 @@
 
       const linksRow = document.createElement("div");
       linksRow.className = "external-links-row";
+
+      if (midosujiId !== null) {
+        const propLink = document.createElement("a");
+        propLink.href = MIDOSUJI_NAVI_BASE_URL + "#proposal=" + encodeURIComponent(String(midosujiId));
+        propLink.target = "_blank";
+        propLink.rel = "noopener noreferrer";
+        propLink.className = "mini-link-btn midosuji-proposal-btn";
+        propLink.textContent = "📄 御堂筋ナビで1枚提案書を開く →";
+        linksRow.appendChild(propLink);
+      }
 
       const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(store.name + " " + store.address);
       const mapLink = document.createElement("a");

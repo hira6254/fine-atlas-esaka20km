@@ -1363,6 +1363,165 @@ body {
 }
 
 /* ==========================================================================
+   Midosuji Closing Engine Synergy Bridge & W-Verified TOP20 Badges (v2.1)
+   ========================================================================== */
+.synergy-bridge-bar {
+  margin-top: 14px;
+  padding: 13px 16px;
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-tint-sea) 100%);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent-amber);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.synergy-bridge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.synergy-bridge-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
+}
+
+.synergy-safety-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-tint-warm);
+  color: var(--accent-amber);
+  border: 1px solid var(--accent-gold-line);
+  line-height: 1.4;
+}
+
+.synergy-bridge-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.synergy-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.16s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+
+.synergy-link-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-tide);
+  background-color: var(--bg-tint-sea);
+  color: var(--accent-tide);
+}
+
+.synergy-link-btn--primary {
+  background-color: var(--bg-hero);
+  border-color: var(--accent-gold-line);
+  color: var(--ink-on-dark);
+}
+
+.synergy-link-btn--primary:hover {
+  background-color: var(--accent-tide-hover);
+  border-color: var(--accent-tide-hover);
+  color: #fff;
+}
+
+[data-theme="dark"] .synergy-link-btn--primary {
+  background-color: hsl(196, 62%, 22%);
+  border-color: hsl(192, 68%, 50%);
+  color: var(--ink-on-dark);
+}
+
+[data-theme="dark"] .synergy-link-btn--primary:hover {
+  background-color: hsl(196, 68%, 28%);
+  color: #fff;
+}
+
+/* W-Verified TOP20 Filter Pill */
+.tag-pill-w {
+  border-color: var(--accent-gold-line);
+  background-color: var(--bg-tint-warm);
+  color: var(--accent-amber);
+}
+
+.tag-pill-w:hover {
+  background-color: var(--bg-tint-warm);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+.tag-pill-w.is-active {
+  background-color: hsl(32, 78%, 34%);
+  border-color: hsl(32, 78%, 34%);
+  color: #fff;
+}
+
+[data-theme="dark"] .tag-pill-w.is-active {
+  background-color: var(--accent-amber);
+  border-color: var(--accent-amber);
+  color: hsl(206, 55%, 8%);
+}
+
+/* W-Verified Store Card Highlights & Direct Proposal CTA */
+.store-card.is-midosuji-w {
+  border-color: var(--accent-gold-line);
+}
+
+.midosuji-w-badge {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background-color: var(--bg-tint-warm);
+  color: var(--accent-amber);
+  border: 1px solid var(--accent-gold-line);
+  letter-spacing: 0.01em;
+}
+
+.midosuji-proposal-btn {
+  background-color: var(--bg-tint-warm);
+  border-color: var(--accent-gold-line);
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+.midosuji-proposal-btn:hover {
+  background-color: hsl(32, 78%, 34%);
+  border-color: hsl(32, 78%, 34%);
+  color: #fff;
+}
+
+[data-theme="dark"] .midosuji-proposal-btn:hover {
+  background-color: var(--accent-amber);
+  border-color: var(--accent-amber);
+  color: hsl(206, 55%, 8%);
+}
+
+/* ==========================================================================
    Responsive Design (Mobile Field Walk & Tablet)
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -1401,6 +1560,13 @@ body {
   }
   .proc-section-card {
     padding: 16px 14px;
+  }
+  .synergy-bridge-bar {
+    padding: 12px;
+  }
+  .synergy-link-btn {
+    width: 100%;
+    justify-content: center;
   }
   .metrics-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
